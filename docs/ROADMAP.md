@@ -65,8 +65,8 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [x] CloudTrail
 
 ## Phase 9: Production environment
-- [ ] Prod from the same modules, separate state
-- [ ] Dev/prod comparison documented
+- [x] Prod from the same modules, separate state
+- [x] Dev/prod comparison documented
 
 ## Phase 10: CI/CD
 - [ ] GitHub Actions with AWS OIDC, separate plan and apply roles
@@ -74,10 +74,10 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [ ] Production approval gate
 
 ## Phase 11: Failure testing and evidence
-- [ ] Instance terminated and replaced
-- [ ] Unhealthy target removed
-- [ ] Public access to EC2 and RDS blocked
-- [ ] RDS failover
+- [x] Instance terminated and replaced
+- [x] Unhealthy target removed
+- [x] Public access to EC2 and RDS blocked
+- [x] RDS failover
 - [ ] Backup restore
 - [ ] Timed destroy and rebuild
 - [ ] Test report, final diagram, final documentation

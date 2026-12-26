@@ -1,6 +1,6 @@
 # Architecture
 
-Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer, Auto Scaling Group and monitoring are deployed. Prod and CI/CD are planned.
+Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer, Auto Scaling Group and monitoring are deployed, in both dev and prod. CI/CD is in progress. See [ENVIRONMENTS.md](ENVIRONMENTS.md).
 
 ## Repositories
 | Repository | Contents |

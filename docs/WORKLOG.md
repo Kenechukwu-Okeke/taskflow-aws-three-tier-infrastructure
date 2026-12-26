@@ -125,3 +125,19 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Written:** `.github/workflows/checks.yml`: Terraform format, validate and TFLint; Checkov (report only); secret scan; Ansible syntax check. No AWS access.
 - **Checked locally:** YAML parses; format, validate and Ansible syntax pass. TFLint, Checkov and the secret scan have not been run.
 - **Remaining:** OIDC trust, plan and apply roles, approval gate, Ansible lint.
+
+## 2026-12-26: Phase 9, production deployed
+
+- **Approved by the project owner**, then applied: 74 resources added, none changed or destroyed. A following plan showed no changes.
+- **Settings verified with the AWS CLI:** Multi-AZ, not public, encrypted, 7 days of backups, database and load balancer deletion protection, 2 NAT Gateways, healthy servers in both zones.
+- **Application:** `/health` 200 and the four browser drag-and-drop cases pass. The first browser run stopped with a local `ERR_NETWORK_CHANGED`; the rerun passed.
+- **Separate state:** one state object each for bootstrap, dev and prod.
+- **Isolation:** changed dev log retention to 14 days (4 resources changed). The prod plan showed no changes and prod retention stayed at 30. Dev was then set back to 7.
+- **Open:** the prod alarm email subscription is not yet confirmed.
+
+## 2026-12-26: Phase 11, database failover (prod)
+
+- **Test:** `aws rds reboot-db-instance --force-failover`, one login request per second.
+- **Result:** primary moved from us-east-1b to us-east-1a. 6 of 76 requests failed (3 timeouts, 3 HTTP 400) between 4 s and 22 s after the request. RDS events: started 14:21:32, completed 14:22:17 UTC.
+- **Servers** stayed healthy, because `/health` does not query the database.
+- **Found:** the API answers 400 "Invalid input data" when the database is unavailable; it should return 503.
