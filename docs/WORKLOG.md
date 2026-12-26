@@ -58,3 +58,14 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Created `taskflow-aws-three-tier-infrastructure`** (local folder `aws-three-tier-infrastructure`) with the Terraform, Ansible, Packer, workflow and documentation files and their commit history. Earlier entries that mention `graphify-out/` or app files refer to the `taskflow` repository.
 - **Verified:** `terraform plan` from the new location showed no changes for bootstrap, dev and prod.
 - **Removed the infrastructure files from `taskflow`** with a normal commit (history not rewritten).
+
+## 2026-12-26: Phase 5, database and secrets (dev)
+
+- **Module written:** `terraform/modules/database` (subnet group, PostgreSQL instance, database and JWT secrets).
+- **Applied to dev:** 6 resources. A following plan showed no changes.
+- **Verified:** status available, not public, encrypted, single zone, 1 day of backups, PostgreSQL 16.13.
+- **Secrets:** neither the database password nor the JWT secret appears in the Terraform state.
+- **Isolation:** the endpoint resolves to a private address and port 5432 is not reachable from the workstation.
+- **Connectivity** from a temporary app server (app role and security group, then removed): read the secret, connected over TLS, unencrypted connection refused.
+- **Running cost:** the database bills until destroyed. Dev data is lost on destroy (no final snapshot).
+- **Not yet done:** database tables (migration in Phase 6); backup restore test (Phase 11).

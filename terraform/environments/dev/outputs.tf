@@ -37,3 +37,23 @@ output "app_role_arn" {
 output "packer_instance_profile_name" {
   value = module.iam.packer_instance_profile_name
 }
+
+output "database_address" {
+  value = module.database.address
+}
+
+output "database_port" {
+  value = module.database.port
+}
+
+output "database_name" {
+  value = module.database.database_name
+}
+
+output "db_secret_name" {
+  value = module.database.db_secret_name
+}
+
+output "jwt_secret_name" {
+  value = module.database.jwt_secret_name
+}

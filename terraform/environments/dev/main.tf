@@ -21,3 +21,20 @@ module "iam" {
   project_name = var.project_name
   environment  = var.environment
 }
+
+# Development settings: small, single zone, disposable data.
+module "database" {
+  source = "../../modules/database"
+
+  project_name      = var.project_name
+  environment       = var.environment
+  subnet_ids        = module.networking.db_subnet_ids
+  security_group_id = module.security.db_security_group_id
+
+  instance_class        = "db.t4g.micro"
+  multi_az              = false
+  backup_retention_days = 1
+  deletion_protection   = false
+  skip_final_snapshot   = true
+  secret_recovery_days  = 0
+}

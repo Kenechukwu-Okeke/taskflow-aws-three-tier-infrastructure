@@ -42,9 +42,9 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [x] No SSH ingress anywhere
 
 ## Phase 5: Database and secrets
-- [ ] RDS PostgreSQL, private, encrypted, subnet group
-- [ ] Secrets in Secrets Manager (database credentials, `JWT_SECRET`), with rotation handled by the app
-- [ ] Per-environment: Multi-AZ, deletion protection, final snapshot, backup retention
+- [x] RDS PostgreSQL, private, encrypted, subnet group
+- [x] Secrets in Secrets Manager (database credentials, `JWT_SECRET`), no automatic rotation (known gap)
+- [x] Per-environment: Multi-AZ, deletion protection, final snapshot, backup retention (module variables; prod values set in Phase 9)
 
 ## Phase 6: Ansible and Packer
 - [ ] Roles: `common`, `webserver`, `application`

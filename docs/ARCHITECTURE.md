@@ -1,6 +1,6 @@
 # Architecture
 
-Status: the remote state backend and the dev network, security groups and IAM roles are deployed. Everything else is planned.
+Status: the remote state backend and the dev network, security groups, IAM roles, database and secrets are deployed. Everything else is planned.
 
 ## Repositories
 | Repository | Contents |
@@ -76,6 +76,19 @@ Express listens on port 5000 behind Nginx and is not exposed outside the instanc
 
 The VPC's default security group has all its rules removed.
 
+## Database and secrets
+| Item | Dev | Prod (planned) |
+|---|---|---|
+| Engine | PostgreSQL 16, encrypted, not public | same |
+| Size | `db.t4g.micro`, 20 GB | decided in Phase 9 |
+| Multi-AZ | No | Yes |
+| Backups kept | 1 day | 7 days or more |
+| Deletion protection / final snapshot | Off / skipped | On / required |
+
+Secrets `taskflow/<env>/database` (username, password) and `taskflow/<env>/jwt` are in Secrets Manager. Passwords are generated as ephemeral values and written through write-only arguments, so they are not in Terraform state. The app must connect with TLS (`sslmode=require`). The host name is not secret and is a Terraform output.
+
+RDS-managed passwords were not used: they rotate automatically, and the app reads its secret only at startup.
+
 ## Identities
 | Identity | Permissions |
 |---|---|
@@ -99,6 +112,8 @@ Outbound from app servers is limited to HTTPS (443) and the database (5432).
 - Terraform runs as the IAM user `Terraform_User` with a long-lived access key. IAM Identity Center would give temporary credentials.
 - `Terraform_User` has `AdministratorAccess`. Scoped plan and apply roles are planned with CI/CD (Phase 10).
 - The AWS managed policy `AmazonSSMManagedInstanceCore` lets instances read any SSM parameter; no secrets are kept there.
+- The application uses the database master user. A limited database user would be better.
+- No automatic secret rotation.
 - No HTTPS until a domain exists.
 
 ## Open items

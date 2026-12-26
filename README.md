@@ -15,4 +15,4 @@ terraform init
 terraform plan
 ```
 
-The NAT Gateway in `dev` bills until you run `terraform destroy` there. The state bucket in `terraform/bootstrap` is separate and stays.
+The NAT Gateway and database in `dev` bill until you run `terraform destroy` there, which also deletes the dev data. The state bucket in `terraform/bootstrap` is separate and stays.
