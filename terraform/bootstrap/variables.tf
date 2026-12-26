@@ -24,3 +24,9 @@ variable "github_repo_id" {
   type    = number
   default = 1512448817
 }
+
+# Subdomain delegated to Route 53. The parent domain stays at the registrar.
+variable "app_domain" {
+  type    = string
+  default = "taskflow.kenedevops.online"
+}

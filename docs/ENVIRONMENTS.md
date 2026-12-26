@@ -16,7 +16,7 @@ Both use the same modules in `terraform/modules`, with their own root in `terraf
 | Instances | 2 to 4 `t3.micro` | 2 to 4 `t3.micro` |
 | Application image | same AMI | same AMI |
 
-Both listen on HTTP only until a domain exists.
+Both serve HTTPS and redirect HTTP: dev at `dev.taskflow.kenedevops.online`, prod at `taskflow.kenedevops.online` when deployed. Prod was tested before HTTPS was added.
 
 ## Removing prod
 Deletion protection has to be turned off first, on purpose:

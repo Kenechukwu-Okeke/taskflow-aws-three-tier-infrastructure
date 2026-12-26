@@ -57,7 +57,7 @@ flowchart TB
 ## Traffic rules
 | From | To | Port |
 |---|---|---|
-| Internet | ALB | 443 (80 until a domain exists) |
+| Internet | ALB | 443, and 80 (redirect only) |
 | ALB | App instances | 80 (Nginx) |
 | App instances | RDS | 5432 |
 
@@ -110,7 +110,7 @@ Ansible runs only during the image build, so there is no dynamic inventory or ma
 ## Load balancing and scaling
 | Item | Dev |
 |---|---|
-| Listener | HTTP 80 (with a certificate: HTTPS 443, and 80 redirects) |
+| Listener | HTTPS 443; HTTP 80 redirects to it |
 | Health check | `GET /health` every 5 s; 2 failures mark a target unhealthy |
 | Instances | 2 to 4 `t3.micro`, both zones, no public IP |
 | Replacement | Auto Scaling uses the load balancer's health checks |
@@ -157,8 +157,10 @@ Outbound from app servers is limited to HTTPS (443) and the database (5432).
 - The database connection is encrypted but the server certificate is not verified (`sslmode=require`).
 - Every instance runs migrations at start, with the master user.
 - Package versions are whatever is current when the image is built.
-- No HTTPS until a domain exists.
+- TLS ends at the load balancer; traffic from it to the servers is HTTP inside the VPC.
 
 ## Open items
-- Domain for HTTPS (ACM).
 - Monthly budget.
+
+## DNS and TLS
+The registrar (Namecheap) delegates only `taskflow.kenedevops.online` to Route 53, so the parent domain's records and email forwarding are untouched. `terraform/bootstrap` owns the zone and a certificate for that name and `*.` under it, so destroying an environment keeps both. Each environment adds an alias record: `dev.taskflow.kenedevops.online` for dev, `taskflow.kenedevops.online` for prod (code ready, prod not deployed).

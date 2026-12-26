@@ -13,7 +13,7 @@ Scan of `terraform/` on 2026-12-26: 223 passed, 46 failed. Two findings were the
 
 | Finding | Why accepted | What production would do |
 |---|---|---|
-| HTTP, no TLS on the load balancer, port 80 open | No domain yet | ACM certificate (the module supports it) |
+| Port 80 open; HTTP between load balancer and servers | Port 80 only redirects to HTTPS; the servers are in private subnets | TLS to the targets if required |
 | No WAF, no load balancer or S3 access logs, no VPC flow logs | Cost and scope | Enable them |
 | AWS-managed keys instead of customer KMS keys (logs, secrets, S3, SNS, CloudTrail) | Cost and key management | Customer keys where policy requires |
 | No automatic secret rotation | The app reads secrets only at start | Reload on rotation |

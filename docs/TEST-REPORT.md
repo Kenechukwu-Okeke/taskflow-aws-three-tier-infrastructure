@@ -25,11 +25,12 @@ All tests ran on 2026-12-26 in `us-east-1`. Each measurement is from a single ru
 | App CI | GitHub Actions: build and API test | Passed |
 | Infrastructure checks | GitHub Actions: fmt, validate, TFLint, secret scan, Ansible lint | Passed (Checkov reports only) |
 | Keyless AWS access | GitHub Actions plan for dev and prod through OIDC | Both passed |
+| HTTPS (dev) | `curl` against `dev.taskflow.kenedevops.online` | Valid ACM certificate, TLS 1.3; HTTP answers 301 to HTTPS; database query through the API worked; 4 browser cases passed |
 | Approved apply | Manual workflow run for dev | Waited for review, then plan and apply succeeded; app healthy afterwards |
 
 The rebuild used an existing image; building one takes about 16 more minutes. The database is recreated empty.
 
 ## Not tested
-- HTTPS (no domain).
+- HTTPS on prod.
 - An apply from GitHub Actions that changes resources (the dev run was expected to change none), or any apply to prod.
 - Scale in after load, `auto_rollback`, loss of a whole Availability Zone.

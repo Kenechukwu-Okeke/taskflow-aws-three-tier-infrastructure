@@ -28,3 +28,9 @@ variable "alarm_email" {
   type        = string
   sensitive   = true # keeps it out of plan output in CI logs
 }
+
+variable "app_domain" {
+  description = "Domain whose zone and certificate bootstrap created"
+  type        = string
+  default     = "taskflow.kenedevops.online"
+}

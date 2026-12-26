@@ -59,7 +59,7 @@ output "jwt_secret_name" {
 }
 
 output "app_url" {
-  value = "http://${module.load_balancer.dns_name}"
+  value = "https://${aws_route53_record.app.name}"
 }
 
 output "autoscaling_group_name" {

@@ -55,6 +55,7 @@ data "aws_iam_policy_document" "read" {
   statement {
     sid = "ReadResources"
     actions = [
+      "acm:Describe*", "acm:Get*", "acm:List*",
       "autoscaling:Describe*",
       "cloudwatch:Describe*", "cloudwatch:Get*", "cloudwatch:List*",
       "ec2:Describe*",
@@ -62,6 +63,7 @@ data "aws_iam_policy_document" "read" {
       "iam:Get*", "iam:List*",
       "logs:Describe*", "logs:List*",
       "rds:Describe*", "rds:ListTagsForResource",
+      "route53:Get*", "route53:List*",
       "secretsmanager:DescribeSecret", "secretsmanager:GetResourcePolicy", "secretsmanager:ListSecretVersionIds",
       "sns:Get*", "sns:List*",
     ]
@@ -120,6 +122,13 @@ data "aws_iam_policy_document" "apply" {
       variable = "aws:RequestedRegion"
       values   = [var.aws_region]
     }
+  }
+
+  # Route 53 is global, so the region condition above cannot apply to it.
+  statement {
+    sid       = "ManageAppRecords"
+    actions   = ["route53:ChangeResourceRecordSets"]
+    resources = [aws_route53_zone.app.arn]
   }
 
   statement {

@@ -10,6 +10,7 @@ flowchart LR
 ```
 
 ## What it shows
+- HTTPS on a custom domain (`dev.taskflow.kenedevops.online`), certificate and DNS in Terraform.
 - Reusable Terraform modules, two environments, remote state with native S3 locking.
 - Two Availability Zones, self-healing and CPU-based scaling, Multi-AZ database in prod.
 - Images built by Ansible and Packer, rolled out without stopping the app.
@@ -41,6 +42,10 @@ Needs Terraform 1.11 or later, AWS credentials, Ansible, Packer, the Session Man
 # 1. Alarm address (not committed)
 echo 'alarm_email = "you@example.com"' > terraform/environments/dev/secret.auto.tfvars
 
+# DNS and certificate: set app_domain (bootstrap and environments) to a name you
+# control, apply terraform/bootstrap, add its app_domain_name_servers output as NS
+# records at your registrar, and wait for ACM to show the certificate as issued.
+
 # 2. The image build needs the network and build role first
 cd terraform/environments/dev && terraform init
 terraform apply -target=module.networking -target=module.security -target=module.iam
@@ -55,4 +60,4 @@ cd ../terraform/environments/dev && terraform apply
 Running costs money: NAT gateways, the load balancer, instances and the database bill until `terraform destroy`.
 
 ## Limits
-HTTP only until a domain exists. See the [security review](docs/SECURITY.md) for the other gaps.
+See the [security review](docs/SECURITY.md) for the known gaps.

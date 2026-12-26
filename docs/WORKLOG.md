@@ -180,4 +180,17 @@ One entry per action: what was done, why, and how it was checked. Source for the
 ## 2026-12-26: Approval gate and apply from GitHub
 
 - **Set by the project owner:** `dev` and `prod` environments with a required reviewer, administrator bypass off (read back through the GitHub API).
-- **Run:** `terraform` workflow for dev waited for review; after approval, plan and apply succeeded and `/health/db` returned 200. A local plan just before showed no changes.
+- **Run:** `terraform` workflow for dev waited for review; after approval, plan and apply succeeded. (The `/health/db` 200 recorded here was invalid: see the correction below.) A local plan just before showed no changes.
+
+## 2026-12-26: Domain, zone and certificate
+
+- **Decided by the project owner:** use `kenedevops.online` (Namecheap); `taskflow.` for prod, `dev.taskflow.` for dev. Only the `taskflow` subdomain is delegated to Route 53, so the domain's email forwarding is untouched.
+- **Applied (bootstrap):** Route 53 zone, ACM certificate with validation record, and DNS/certificate permissions for the GitHub roles (4 added, 3 changed).
+- **Found:** `taskflow.kenedevops.online` still had a CNAME to a Kubernetes load balancer that no longer resolves. It must be removed before the `NS` records are added.
+- **Waiting:** `NS` records at Namecheap; the certificate is issued after that.
+
+## 2026-12-26: HTTPS on dev
+
+- **Done:** `NS` records added at Namecheap; certificate issued. Applied to dev: port 443, HTTPS listener, HTTP redirect, alias record (3 added, 1 changed). Prod code changed the same way and validated, not applied.
+- **Verified:** certificate matches, TLS 1.3, HTTP answers 301, login with an unknown user returns 401 (so the database was queried), four browser drag-and-drop cases pass.
+- **Correction:** Nginx forwards only `/health` and `/api/`. A public `/health/db` returns the web page with 200, so the database check reported after the GitHub apply proved nothing. Check the database through the API, or `localhost:5000/health/db` on a server.

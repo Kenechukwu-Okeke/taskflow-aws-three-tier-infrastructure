@@ -13,6 +13,8 @@ module "security" {
   project_name = var.project_name
   environment  = var.environment
   vpc_id       = module.networking.vpc_id
+
+  alb_ingress_ports = ["80", "443"]
 }
 
 module "iam" {
@@ -48,6 +50,30 @@ module "load_balancer" {
   public_subnet_ids   = module.networking.public_subnet_ids
   security_group_id   = module.security.alb_security_group_id
   deletion_protection = false
+  certificate_arn     = data.aws_acm_certificate.app.arn
+}
+
+# The zone and certificate are created in terraform/bootstrap.
+data "aws_route53_zone" "app" {
+  name = var.app_domain
+}
+
+data "aws_acm_certificate" "app" {
+  domain      = var.app_domain
+  statuses    = ["ISSUED"]
+  most_recent = true
+}
+
+resource "aws_route53_record" "app" {
+  zone_id = data.aws_route53_zone.app.zone_id
+  name    = "dev.${var.app_domain}"
+  type    = "A"
+
+  alias {
+    name                   = module.load_balancer.dns_name
+    zone_id                = module.load_balancer.zone_id
+    evaluate_target_health = true
+  }
 }
 
 module "compute" {

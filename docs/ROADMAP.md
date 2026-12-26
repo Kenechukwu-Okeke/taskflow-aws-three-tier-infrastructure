@@ -55,7 +55,7 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 
 ## Phase 7: Load balancer and Auto Scaling
 - [x] ALB, target group, `/health` checks
-- [ ] HTTPS with ACM (supported by the module; needs a domain)
+- [x] HTTPS with ACM (dev; prod code ready, not redeployed)
 - [x] Launch template (encrypted EBS, IMDSv2) and Auto Scaling Group, min 2
 - [x] Target-tracking scaling policy
 - [x] App works end to end through the ALB

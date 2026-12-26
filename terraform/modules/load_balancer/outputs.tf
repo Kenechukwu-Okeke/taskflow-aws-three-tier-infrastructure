@@ -13,3 +13,8 @@ output "arn_suffix" {
 output "target_group_arn_suffix" {
   value = aws_lb_target_group.app.arn_suffix
 }
+
+output "zone_id" {
+  description = "Needed for a DNS alias record"
+  value       = aws_lb.this.zone_id
+}
