@@ -43,6 +43,8 @@ sudo tail -50 /var/log/taskflow/app.log
 CloudTrail trail `taskflow-account` records API activity for all regions into the `taskflow-cloudtrail-*` bucket, kept 90 days.
 
 ## Release a new version
+Current image: `app_ami_id` in the environment's `variables.tf`.
+
 1. Commit the change in the `taskflow` repository.
 2. Build an image: `cd packer && packer build -var app_ref=<commit> .`
 3. Wait until the image is available: `aws ec2 wait image-available --image-ids <ami>`
@@ -65,6 +67,19 @@ aws autoscaling terminate-instance-in-auto-scaling-group --instance-id <bad inst
   --should-decrement-desired-capacity   # only while above the minimum
 ```
 Afterwards run `terraform apply` with the correct image so Terraform and AWS agree again.
+
+## Restore the database
+Restores create a new instance; the original is left alone.
+
+```bash
+aws rds restore-db-instance-to-point-in-time \
+  --source-db-instance-identifier taskflow-dev \
+  --target-db-instance-identifier taskflow-dev-restore \
+  --use-latest-restorable-time \
+  --db-subnet-group-name taskflow-dev \
+  --vpc-security-group-ids <database security group> --no-publicly-accessible
+```
+Check the data from an app server, then either point the app at the new instance or delete it. Delete it before `terraform destroy`, which cannot remove the subnet group while it exists.
 
 ## Stop paying for dev
 ```bash

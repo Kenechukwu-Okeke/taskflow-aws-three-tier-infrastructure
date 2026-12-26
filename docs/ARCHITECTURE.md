@@ -1,6 +1,6 @@
 # Architecture
 
-Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer, Auto Scaling Group and monitoring are deployed, in both dev and prod. CI/CD is in progress. See [ENVIRONMENTS.md](ENVIRONMENTS.md).
+Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer, Auto Scaling Group and monitoring are deployed, in dev. Prod was deployed, tested and removed. CI/CD is written and waits for its first run on GitHub. See [ENVIRONMENTS.md](ENVIRONMENTS.md).
 
 ## Repositories
 | Repository | Contents |
@@ -37,6 +37,11 @@ flowchart TB
     end
   end
   IGW --> ALB
+  A & B -. secrets .-> SM[Secrets Manager]
+  A & B -. logs and metrics .-> CW[CloudWatch]
+  CW -. alarms .-> SNS[SNS email]
+  P[Packer + Ansible] -. image .-> A & B
+  GH[GitHub Actions] -. OIDC .-> TF[Terraform] -.-> VPC
   ALB --> A & B
   A & B --> R
   A & B -. outbound .-> NAT

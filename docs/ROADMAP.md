@@ -12,7 +12,7 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [x] Tools: Terraform, AWS CLI, Ansible, Packer, Session Manager plugin, Git, Python, Node, jq
 - [x] AWS access reviewed: keeping the `Terraform_User` access key (known gap)
 - [ ] AWS budget and billing alert
-- [ ] Project README updated
+- [x] Project README updated
 
 ## Phase 1: Application readiness
 - [x] `GET /health` (no database) and a separate database check route
@@ -69,15 +69,15 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [x] Dev/prod comparison documented
 
 ## Phase 10: CI/CD
-- [ ] GitHub Actions with AWS OIDC, separate plan and apply roles
-- [ ] fmt, validate, TFLint, Checkov/Trivy, secret scan, Ansible syntax and lint
-- [ ] Production approval gate
+- [ ] GitHub Actions with AWS OIDC, separate plan and apply roles (created; not yet run)
+- [ ] fmt, validate, TFLint, Checkov/Trivy, secret scan, Ansible syntax and lint (written; not yet run on GitHub)
+- [ ] Production approval gate (needs GitHub environment reviewers)
 
 ## Phase 11: Failure testing and evidence
 - [x] Instance terminated and replaced
 - [x] Unhealthy target removed
 - [x] Public access to EC2 and RDS blocked
 - [x] RDS failover
-- [ ] Backup restore
-- [ ] Timed destroy and rebuild
-- [ ] Test report, final diagram, final documentation
+- [x] Backup restore
+- [x] Timed destroy and rebuild
+- [x] Test report, final diagram, final documentation

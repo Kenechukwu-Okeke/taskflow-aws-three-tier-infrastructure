@@ -59,3 +59,6 @@ jobs:
 
       - run: ansible-playbook --syntax-check playbooks/configure-app.yml
         working-directory: ansible
+
+      - run: pipx run --spec ansible-lint ansible-lint playbooks/configure-app.yml
+        working-directory: ansible

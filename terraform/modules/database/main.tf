@@ -80,4 +80,6 @@ resource "aws_db_instance" "this" {
   final_snapshot_identifier = var.skip_final_snapshot ? null : "${local.name}-final"
 
   auto_minor_version_upgrade = true
+
+  enabled_cloudwatch_logs_exports = ["postgresql"]
 }

@@ -1,29 +1,58 @@
 # AWS three-tier infrastructure for TaskFlow
 
-Terraform, Ansible and Packer code that runs [TaskFlow](https://github.com/Kenechukwu-Okeke/taskflow) on AWS. Work in progress.
+A highly available deployment of [TaskFlow](https://github.com/Kenechukwu-Okeke/taskflow) (React, Express, PostgreSQL) on AWS, built with Terraform, Ansible and Packer.
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Roadmap and status](docs/ROADMAP.md)
+```mermaid
+flowchart LR
+  U[Users] --> ALB[Load balancer<br/>public subnets]
+  ALB --> ASG[Auto Scaling Group<br/>Nginx + Express<br/>private subnets]
+  ASG --> RDS[(RDS PostgreSQL<br/>private subnets)]
+```
+
+## What it shows
+- Reusable Terraform modules, two environments, remote state with native S3 locking.
+- Two Availability Zones, self-healing and CPU-based scaling, Multi-AZ database in prod.
+- Images built by Ansible and Packer, rolled out without stopping the app.
+- No SSH, no stored cloud keys in CI, secrets kept out of code, state and images.
+- Dashboards, alarms, logs, audit trail.
+- Tested: instance loss, database failover, restore, and a full rebuild in about 15 minutes.
+
+## Documents
+- [Architecture and decisions](docs/ARCHITECTURE.md)
+- [Test report](docs/TEST-REPORT.md)
+- [Operations guide](docs/OPERATIONS.md): monitoring, releases, rollback, restore, teardown, incident record
+- [CI/CD](docs/CICD.md)
+- [Security review](docs/SECURITY.md)
 - [Dev and prod compared](docs/ENVIRONMENTS.md)
-- [Operations guide](docs/OPERATIONS.md): monitoring, releases, rollback, teardown
-- [Work log](docs/WORKLOG.md)
+- [Roadmap and status](docs/ROADMAP.md) and [work log](docs/WORKLOG.md)
 
-## Build the application image
-Needs the `dev` environment applied, Ansible, Packer, the Session Manager plugin, and a `taskflow` checkout next to this repository.
+## Repository layout
+| Folder | Contents |
+|---|---|
+| `terraform/bootstrap` | State bucket, CloudTrail, GitHub roles |
+| `terraform/modules` | networking, security, iam, database, load_balancer, compute, monitoring |
+| `terraform/environments` | dev and prod |
+| `packer`, `ansible` | Server image |
 
-```bash
-cd packer
-packer init .
-packer build -var app_ref=<commit> .
-```
-
-## Use
-Requires Terraform 1.10 or later and AWS credentials.
+## Deploy
+Needs Terraform 1.11 or later, AWS credentials, Ansible, Packer, the Session Manager plugin and a `taskflow` checkout next to this repository. On a new AWS account, change the bucket name in each `backend.tf` and follow the bootstrap note in the architecture document.
 
 ```bash
-cd terraform/environments/dev
-terraform init
-terraform plan
+# 1. Alarm address (not committed)
+echo 'alarm_email = "you@example.com"' > terraform/environments/dev/secret.auto.tfvars
+
+# 2. The image build needs the network and build role first
+cd terraform/environments/dev && terraform init
+terraform apply -target=module.networking -target=module.security -target=module.iam
+
+# 3. Build the image, then set app_ami_id in variables.tf to its ID
+cd ../../../packer && packer init . && packer build .
+
+# 4. Everything else
+cd ../terraform/environments/dev && terraform apply
 ```
 
-The NAT Gateway and database in `dev` bill until you run `terraform destroy` there, which also deletes the dev data. The state bucket in `terraform/bootstrap` is separate and stays.
+Running costs money: NAT gateways, the load balancer, instances and the database bill until `terraform destroy`.
+
+## Limits
+HTTP only until a domain exists. See the [security review](docs/SECURITY.md) for the other gaps.

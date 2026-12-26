@@ -141,3 +141,27 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Result:** primary moved from us-east-1b to us-east-1a. 6 of 76 requests failed (3 timeouts, 3 HTTP 400) between 4 s and 22 s after the request. RDS events: started 14:21:32, completed 14:22:17 UTC.
 - **Servers** stayed healthy, because `/health` does not query the database.
 - **Found:** the API answers 400 "Invalid input data" when the database is unavailable; it should return 503.
+
+## 2026-12-26: Production removed
+
+- **Approved by the project owner.** Deletion protection turned off (2 resources changed; Terraform also listed the launch template and group because of `depends_on`), then 74 resources destroyed. Protection settings restored in the code. Final snapshot `taskflow-prod-final` kept.
+- **Fixed afterwards:** the compute module takes the region as a variable, so database changes no longer show the launch template as changed.
+
+## 2026-12-26: App fixes and CI (app repository)
+
+- API answers 503 instead of 400 or 500 when the database is unavailable.
+- Added `scripts/api-test.sh` (14 of 14 passed locally, including with the database stopped) and `.github/workflows/ci.yml`.
+- Image `ami-0faeaea533662ba99` built from commit `b428f24` and tested on one server.
+
+## 2026-12-26: Phase 10, deployment roles
+
+- **Found:** the repository was created after 15 July 2026, so GitHub's token subject includes owner and repository IDs; the trust policies use that form.
+- **Applied:** GitHub OIDC provider, plan role, apply roles for dev and prod (7 resources).
+- **Written:** `.github/workflows/terraform.yml`; `ansible-lint` added to `checks.yml`; alarm address marked sensitive.
+- **Checked locally:** TFLint and ansible-lint pass (three rules skipped, with reasons in `.ansible-lint`); Checkov 223 passed, 46 failed, reviewed in `SECURITY.md`. Added upload cleanup to both buckets and PostgreSQL log export.
+- **Not run:** none of the workflows has run on GitHub.
+
+## 2026-12-26: Phase 11, restore and rebuild (dev)
+
+- **Restore:** point-in-time restore available after about 888 s; original and restored both had 6 users, 14 lists, 22 tasks and the same newest user. Restored instance deleted.
+- **Rebuild:** destroy 244 s (72 resources), apply 667 s, `/health` 200 918 s after the start; browser tests passed; a following plan showed no changes.

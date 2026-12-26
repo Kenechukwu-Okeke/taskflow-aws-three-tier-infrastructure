@@ -55,6 +55,7 @@ module "compute" {
 
   project_name          = var.project_name
   environment           = var.environment
+  aws_region            = var.aws_region
   ami_id                = var.app_ami_id
   instance_type         = "t3.micro"
   subnet_ids            = module.networking.app_subnet_ids

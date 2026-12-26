@@ -88,3 +88,10 @@ variable "log_prefix" {
   description = "CloudWatch log group prefix"
   type        = string
 }
+
+# Passed in: a data source would be re-read whenever a dependency changes,
+# and show the launch template as changed.
+variable "aws_region" {
+  description = "AWS region"
+  type        = string
+}

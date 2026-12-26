@@ -2,8 +2,6 @@ locals {
   name = "${var.project_name}-${var.environment}"
 }
 
-data "aws_region" "current" {}
-
 resource "aws_launch_template" "app" {
   name_prefix            = "${local.name}-app-"
   image_id               = var.ami_id
@@ -38,7 +36,7 @@ resource "aws_launch_template" "app" {
   }
 
   user_data = base64encode(templatefile("${path.module}/user_data.sh.tftpl", {
-    region          = data.aws_region.current.region
+    region          = var.aws_region
     db_host         = var.db_host
     db_port         = var.db_port
     db_name         = var.db_name

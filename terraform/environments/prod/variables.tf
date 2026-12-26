@@ -26,4 +26,5 @@ variable "app_ami_id" {
 variable "alarm_email" {
   description = "Address that receives alarms"
   type        = string
+  sensitive   = true # keeps it out of plan output in CI logs
 }

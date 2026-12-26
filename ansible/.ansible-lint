@@ -1,0 +1,8 @@
+---
+skip_list:
+  # app_ref and friends are set by Packer under these names.
+  - var-naming[no-role-prefix]
+  # "git archive" and "git rev-parse" have no module equivalent.
+  - command-instead-of-module
+  # The image build deliberately takes the latest package updates.
+  - package-latest
