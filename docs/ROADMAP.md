@@ -47,11 +47,11 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [x] Per-environment: Multi-AZ, deletion protection, final snapshot, backup retention (module variables; prod values set in Phase 9)
 
 ## Phase 6: Ansible and Packer
-- [ ] Roles: `common`, `webserver`, `application`
-- [ ] systemd service; secrets fetched at boot, never baked into the AMI
-- [ ] Packer build in an explicit subnet over Session Manager (no open port 22)
-- [ ] Idempotency: second run reports no changes
-- [ ] Database migration step
+- [x] Roles: `common`, `webserver`, `application`
+- [x] systemd service; secrets fetched at boot, never baked into the AMI
+- [x] Packer build in an explicit subnet over Session Manager (no open port 22)
+- [x] Idempotency: second run reports no changes
+- [x] Database migration step
 
 ## Phase 7: Load balancer and Auto Scaling
 - [ ] ALB, target group, `/health` checks, HTTPS with ACM (needs a domain)

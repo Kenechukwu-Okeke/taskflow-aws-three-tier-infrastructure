@@ -69,3 +69,20 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Connectivity** from a temporary app server (app role and security group, then removed): read the secret, connected over TLS, unencrypted connection refused.
 - **Running cost:** the database bills until destroyed. Dev data is lost on destroy (no final snapshot).
 - **Not yet done:** database tables (migration in Phase 6); backup restore test (Phase 11).
+
+## 2026-12-26: Drag and drop fix (app repository)
+
+- **Reproduced** in Chrome with a `playwright-core` script against a local server and PostgreSQL: all four cases failed (moves between lists were not saved; reordering updated only the dragged task).
+- **Fixed** in `Dashboard.tsx` and `useTaskLists.ts`: on drop, every task whose list or position changed is saved; a cancelled drag is undone.
+- **Verified:** the same four cases pass, including after a page reload.
+- **Limit:** positions are saved with one request per task, not in one transaction.
+
+## 2026-12-26: Phase 6, Ansible and Packer
+
+- **Written:** Ansible roles `common`, `webserver`, `application`; `packer/app.pkr.hcl`; a Packer security group (outbound HTTPS only, applied to dev).
+- **Built** image `ami-008b040fead127a1b` from app commit `83c0a64` (about 16 minutes).
+- **Idempotency:** first Ansible run `changed=15`, second run `changed=0`, `failed=0`.
+- **Tested a server started from the image** (then removed): Nginx and TaskFlow active; health and database health 200; frontend and client routes served; register, list and task saved in RDS; runs as `taskflow`; no secrets found in `/etc` or `/opt/taskflow`.
+- **Migration** `20261225192138_init` applied to the dev database on first boot.
+- **After a reboot** the same checks passed.
+- **Note:** test accounts remain in the dev database. The image's snapshot has a small storage cost; old images need deregistering.

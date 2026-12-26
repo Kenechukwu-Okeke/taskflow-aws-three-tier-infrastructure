@@ -1,0 +1,10 @@
+---
+# Run by Packer while it builds the application image.
+- name: Configure application servers
+  hosts: all
+  become: true
+
+  roles:
+    - common
+    - webserver
+    - application

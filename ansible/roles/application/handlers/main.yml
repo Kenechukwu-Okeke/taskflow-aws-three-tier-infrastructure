@@ -1,0 +1,15 @@
+---
+- name: Check for the boot configuration
+  ansible.builtin.stat:
+    path: /etc/taskflow/app.env
+  register: app_env
+  listen: Restart TaskFlow
+
+- name: Restart TaskFlow
+  ansible.builtin.systemd_service:
+    name: taskflow
+    state: restarted
+    daemon_reload: true
+  # Skipped during the image build, where the service has no configuration.
+  when: app_env.stat.exists
+  listen: Restart TaskFlow

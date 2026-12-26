@@ -1,0 +1,96 @@
+---
+- name: Install the Node.js runtime
+  ansible.builtin.dnf:
+    name:
+      - nodejs22
+      - nodejs22-npm
+    state: present
+
+- name: Use Node.js 22 as the default
+  community.general.alternatives:
+    name: node
+    path: /usr/bin/node-22
+
+- name: Create the service user
+  ansible.builtin.user:
+    name: taskflow
+    system: true
+    create_home: false
+    shell: /sbin/nologin
+
+- name: Create the application and configuration directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ app_dir }}"
+    - /etc/taskflow
+
+- name: Find the commit to deploy
+  ansible.builtin.command: git -C {{ app_source_dir }} rev-parse {{ app_ref }}
+  delegate_to: localhost
+  become: false
+  register: app_commit
+  changed_when: false
+
+- name: Read the deployed commit
+  ansible.builtin.command: cat {{ app_dir }}/.version
+  register: deployed
+  changed_when: false
+  failed_when: false
+
+- name: Deploy and build the application
+  when: deployed.stdout != app_commit.stdout
+  notify: Restart TaskFlow
+  block:
+    - name: Create a source archive
+      ansible.builtin.command: >
+        git -C {{ app_source_dir }} archive --format=tar.gz
+        -o /tmp/taskflow-{{ app_commit.stdout }}.tar.gz {{ app_commit.stdout }}
+      delegate_to: localhost
+      become: false
+      changed_when: true
+
+    - name: Unpack the source on the server
+      ansible.builtin.unarchive:
+        src: /tmp/taskflow-{{ app_commit.stdout }}.tar.gz
+        dest: "{{ app_dir }}"
+
+    - name: Install dependencies and build
+      ansible.builtin.command: "{{ item }}"
+      args:
+        chdir: "{{ app_dir }}"
+      loop:
+        - npm-22 ci
+        - node node_modules/prisma/build/index.js generate
+        - npm-22 run build
+        - npm-22 run build:server
+      changed_when: true
+
+    - name: Record the deployed commit
+      ansible.builtin.copy:
+        content: "{{ app_commit.stdout }}"
+        dest: "{{ app_dir }}/.version"
+        mode: "0644"
+
+- name: Install the start script
+  ansible.builtin.copy:
+    src: start.sh
+    dest: /usr/local/bin/taskflow-start
+    mode: "0755"
+  notify: Restart TaskFlow
+
+- name: Install the systemd service
+  ansible.builtin.template:
+    src: taskflow.service.j2
+    dest: /etc/systemd/system/taskflow.service
+    mode: "0644"
+  notify: Restart TaskFlow
+
+# Not started here: it needs /etc/taskflow/app.env, which is written at boot.
+- name: Enable the service
+  ansible.builtin.systemd_service:
+    name: taskflow
+    enabled: true
+    daemon_reload: true

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: the remote state backend and the dev network, security groups, IAM roles, database and secrets are deployed. Everything else is planned.
+Status: the remote state backend and the dev network, security groups, IAM roles, database and secrets are deployed, and an application image has been built. Everything else is planned.
 
 ## Repositories
 | Repository | Contents |
@@ -89,11 +89,24 @@ Secrets `taskflow/<env>/database` (username, password) and `taskflow/<env>/jwt` 
 
 RDS-managed passwords were not used: they rotate automatically, and the app reads its secret only at startup.
 
+## Server image
+Packer builds it from Amazon Linux 2023 on a private instance reached through Session Manager (no inbound rules), and Ansible configures it.
+
+| Role | Does |
+|---|---|
+| `common` | Package updates, utilities, CloudWatch agent (configured in Phase 8) |
+| `webserver` | Nginx: serves the React build, proxies `/api/` and `/health` to port 5000 |
+| `application` | Node.js 22, builds the chosen app commit, systemd service |
+
+At boot, the instance's user data writes `/etc/taskflow/app.env` (region, secret names, database host; nothing secret) and starts `taskflow`. The start script reads the secrets into the process environment, applies database migrations, then starts the API.
+
+Ansible runs only during the image build, so there is no dynamic inventory or management runner. A change means a new image.
+
 ## Identities
 | Identity | Permissions |
 |---|---|
 | `taskflow-<env>-app` (app servers) | Session Manager; read secrets under `taskflow/<env>/`; write logs under `/taskflow/<env>/`; publish `CWAgent` metrics |
-| `taskflow-<env>-packer` (image build instance) | Session Manager only |
+| `taskflow-<env>-packer` (image build instance) | Session Manager only; its security group allows outbound HTTPS only |
 | `Terraform_User` (runs Terraform and Packer) | `AdministratorAccess` |
 
 Outbound from app servers is limited to HTTPS (443) and the database (5432).
@@ -114,6 +127,9 @@ Outbound from app servers is limited to HTTPS (443) and the database (5432).
 - The AWS managed policy `AmazonSSMManagedInstanceCore` lets instances read any SSM parameter; no secrets are kept there.
 - The application uses the database master user. A limited database user would be better.
 - No automatic secret rotation.
+- The database connection is encrypted but the server certificate is not verified (`sslmode=require`).
+- Every instance runs migrations at start, with the master user.
+- Package versions are whatever is current when the image is built.
 - No HTTPS until a domain exists.
 
 ## Open items

@@ -1,0 +1,13 @@
+---
+- name: Apply available package updates
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+
+- name: Install system utilities
+  ansible.builtin.dnf:
+    name:
+      - jq
+      - tar
+      - amazon-cloudwatch-agent
+    state: present

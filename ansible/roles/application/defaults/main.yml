@@ -1,0 +1,5 @@
+---
+# Application source on the machine running Ansible, and the commit to deploy.
+app_source_dir: "{{ playbook_dir }}/../../../taskflow"
+app_ref: HEAD
+app_dir: /opt/taskflow

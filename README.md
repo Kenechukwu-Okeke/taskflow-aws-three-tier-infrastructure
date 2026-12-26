@@ -6,6 +6,15 @@ Terraform, Ansible and Packer code that runs [TaskFlow](https://github.com/Kenec
 - [Roadmap and status](docs/ROADMAP.md)
 - [Work log](docs/WORKLOG.md)
 
+## Build the application image
+Needs the `dev` environment applied, Ansible, Packer, the Session Manager plugin, and a `taskflow` checkout next to this repository.
+
+```bash
+cd packer
+packer init .
+packer build -var app_ref=<commit> .
+```
+
 ## Use
 Requires Terraform 1.10 or later and AWS credentials.
 

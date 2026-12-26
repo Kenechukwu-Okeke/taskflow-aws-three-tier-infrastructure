@@ -83,3 +83,21 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   from_port                    = var.db_port
   to_port                      = var.db_port
 }
+
+# Temporary image build instance: no inbound rules, reached through Session Manager.
+resource "aws_security_group" "packer" {
+  name        = "${local.name}-packer"
+  description = "Image build instance: outbound HTTPS only"
+  vpc_id      = var.vpc_id
+
+  tags = { Name = "${local.name}-packer" }
+}
+
+resource "aws_vpc_security_group_egress_rule" "packer_https" {
+  security_group_id = aws_security_group.packer.id
+  description       = "HTTPS for Session Manager and package downloads"
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+}
