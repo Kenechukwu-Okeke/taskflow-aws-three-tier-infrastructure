@@ -176,3 +176,8 @@ One entry per action: what was done, why, and how it was checked. Source for the
 
 - After the repository secrets were added and the `terraform` run repeated, plan passed for dev and prod through OIDC. The `checks` run with the fixes passed (Terraform, secret scan, Ansible lint); app CI passed.
 - **Not run:** apply from GitHub, which first needs `dev` and `prod` environments with required reviewers.
+
+## 2026-12-26: Approval gate and apply from GitHub
+
+- **Set by the project owner:** `dev` and `prod` environments with a required reviewer, administrator bypass off (read back through the GitHub API).
+- **Run:** `terraform` workflow for dev waited for review; after approval, plan and apply succeeded and `/health/db` returned 200. A local plan just before showed no changes.

@@ -25,10 +25,11 @@ All tests ran on 2026-12-26 in `us-east-1`. Each measurement is from a single ru
 | App CI | GitHub Actions: build and API test | Passed |
 | Infrastructure checks | GitHub Actions: fmt, validate, TFLint, secret scan, Ansible lint | Passed (Checkov reports only) |
 | Keyless AWS access | GitHub Actions plan for dev and prod through OIDC | Both passed |
+| Approved apply | Manual workflow run for dev | Waited for review, then plan and apply succeeded; app healthy afterwards |
 
 The rebuild used an existing image; building one takes about 16 more minutes. The database is recreated empty.
 
 ## Not tested
 - HTTPS (no domain).
-- `terraform apply` from GitHub Actions and its approval step.
+- An apply from GitHub Actions that changes resources (the dev run was expected to change none), or any apply to prod.
 - Scale in after load, `auto_rollback`, loss of a whole Availability Zone.

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer, Auto Scaling Group and monitoring are deployed, in dev. Prod was deployed, tested and removed. On GitHub, checks and Terraform plans pass; apply has not been run from there. See [ENVIRONMENTS.md](ENVIRONMENTS.md).
+Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer, Auto Scaling Group and monitoring are deployed, in dev. Prod was deployed, tested and removed. On GitHub, checks and plans pass, and an approved apply to dev succeeded. See [ENVIRONMENTS.md](ENVIRONMENTS.md).
 
 ## Repositories
 | Repository | Contents |
