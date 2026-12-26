@@ -111,3 +111,17 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Unhealthy server test** (Nginx stopped): out of service after 82 s; `unhealthy-targets` in ALARM after 196 s.
 - **Notifications:** alarm actions to SNS succeeded.
 - **Not yet done:** database restore test (Phase 11); dashboard not reviewed visually.
+
+## 2026-12-26: Phase 9, production configuration (not deployed)
+
+- **Written:** `terraform/environments/prod` using the same modules as dev, with its own state key.
+- **Differences from dev:** NAT Gateway per zone; Multi-AZ RDS; 7 days of backups; deletion protection (database and load balancer); final snapshot; 30-day secret recovery; detailed monitoring; 30-day log retention.
+- **Planned:** 74 resources to add, none to change or destroy.
+- **Not applied:** the apply was stopped by the coding assistant's permission check and waits for approval.
+- **Note:** after a destroy, prod secrets keep their names for 30 days and the final snapshot name `taskflow-prod-final` stays in use, which affects an immediate rebuild.
+
+## 2026-12-26: Phase 10, static checks (not yet run on GitHub)
+
+- **Written:** `.github/workflows/checks.yml`: Terraform format, validate and TFLint; Checkov (report only); secret scan; Ansible syntax check. No AWS access.
+- **Checked locally:** YAML parses; format, validate and Ansible syntax pass. TFLint, Checkov and the secret scan have not been run.
+- **Remaining:** OIDC trust, plan and apply roles, approval gate, Ansible lint.
