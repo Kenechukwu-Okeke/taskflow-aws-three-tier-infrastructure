@@ -1,0 +1,16 @@
+# Terraform (.terraform.lock.hcl stays committed)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfstate.lock.info
+crash.log
+
+# Packer
+packer_cache/
+packer-manifest.json
+
+# Secrets and local files
+.env
+*.pem
+graphify-out/
