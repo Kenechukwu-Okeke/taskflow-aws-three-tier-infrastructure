@@ -22,10 +22,13 @@ All tests ran on 2026-12-26 in `us-east-1`. Each measurement is from a single ru
 | Destroy and rebuild (dev) | `terraform destroy`, then `apply` | Destroy 4 min 4 s (72 resources), apply 11 min 7 s, serving 15 min 18 s after the start |
 | Application | Browser drag-and-drop test, 4 cases | Passed on dev and prod |
 | API | `scripts/api-test.sh` in the app repository | 14 of 14 passed locally |
+| App CI | GitHub Actions: build and API test | Passed |
+| Infrastructure checks | GitHub Actions: fmt, validate, TFLint, secret scan, Ansible lint | Passed (Checkov reports only) |
+| Keyless AWS access | GitHub Actions plan for dev and prod through OIDC | Both passed |
 
 The rebuild used an existing image; building one takes about 16 more minutes. The database is recreated empty.
 
 ## Not tested
 - HTTPS (no domain).
-- The GitHub Actions workflows (not yet run on GitHub).
+- `terraform apply` from GitHub Actions and its approval step.
 - Scale in after load, `auto_rollback`, loss of a whole Availability Zone.

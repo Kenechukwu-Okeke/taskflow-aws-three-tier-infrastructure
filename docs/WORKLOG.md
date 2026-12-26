@@ -171,3 +171,8 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Passed:** app CI; Terraform fmt, validate and TFLint.
 - **Failed, fixed:** `ansible-lint` could not resolve `community.general` in its own `pipx` environment, so it is now installed into the Ansible one. The gitleaks action errored (exit 1) on the pushed range; it is replaced with a full-history scan. Both checked locally, not yet on GitHub.
 - **Failed, open:** plan for dev and prod: "Request ARN is invalid" when assuming the role. Likely the `AWS_ACCOUNT_ID` secret is missing or not the bare 12 digits.
+
+## 2026-12-26: Workflows pass on GitHub
+
+- After the repository secrets were added and the `terraform` run repeated, plan passed for dev and prod through OIDC. The `checks` run with the fixes passed (Terraform, secret scan, Ansible lint); app CI passed.
+- **Not run:** apply from GitHub, which first needs `dev` and `prod` environments with required reviewers.

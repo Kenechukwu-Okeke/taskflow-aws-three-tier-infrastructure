@@ -69,8 +69,8 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [x] Dev/prod comparison documented
 
 ## Phase 10: CI/CD
-- [ ] GitHub Actions with AWS OIDC, separate plan and apply roles (created; not yet run)
-- [ ] fmt, validate, TFLint, Checkov/Trivy, secret scan, Ansible syntax and lint (written; not yet run on GitHub)
+- [ ] GitHub Actions with AWS OIDC, separate plan and apply roles (plan verified; apply not yet run)
+- [x] fmt, validate, TFLint, Checkov/Trivy, secret scan, Ansible syntax and lint (Checkov reports only)
 - [ ] Production approval gate (needs GitHub environment reviewers)
 
 ## Phase 11: Failure testing and evidence
