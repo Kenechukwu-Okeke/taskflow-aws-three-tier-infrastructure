@@ -194,3 +194,10 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Done:** `NS` records added at Namecheap; certificate issued. Applied to dev: port 443, HTTPS listener, HTTP redirect, alias record (3 added, 1 changed). Prod code changed the same way and validated, not applied.
 - **Verified:** certificate matches, TLS 1.3, HTTP answers 301, login with an unknown user returns 401 (so the database was queried), four browser drag-and-drop cases pass.
 - **Correction:** Nginx forwards only `/health` and `/api/`. A public `/health/db` returns the web page with 200, so the database check reported after the GitHub apply proved nothing. Check the database through the API, or `localhost:5000/health/db` on a server.
+
+## 2026-12-26: Redesigned app released to dev
+
+- **App:** handwritten logo and new sign-in, sign-up and header design, merged by the project owner (`1b0b32e`, CI passed).
+- **Image:** `ami-05741e13de0d8ed7e`; second Ansible run `changed=0`; one-server test passed (services, database, no restarts, four log streams).
+- **Rollout:** instance refresh successful, 93 of 93 requests returned 200; sign-up and sign-in through the page and four drag-and-drop cases passed.
+- **Screenshots:** app pages, public GitHub runs and CloudWatch graphs saved in `docs/screenshots/`. AWS console pages are still to be taken by the owner.

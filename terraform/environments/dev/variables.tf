@@ -19,7 +19,7 @@ variable "environment" {
 variable "app_ami_id" {
   description = "Application image built by Packer"
   type        = string
-  default     = "ami-0faeaea533662ba99"
+  default     = "ami-05741e13de0d8ed7e"
 }
 
 # Set in secret.auto.tfvars, which git ignores.

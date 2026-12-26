@@ -15,6 +15,7 @@ All tests ran on 2026-12-26 in `us-east-1`. Each measurement is from a single ru
 | Unhealthy instance | Stop Nginx | Out of service after 82 s; alarm after 196 s |
 | Scale out | CPU load on both instances | Alarm after 128 s; 2 to 4 instances after 265 s |
 | Rolling release | New image through instance refresh | About 4 min; 154 of 156 requests succeeded, 2 timed out |
+| UI release over HTTPS | New image `ami-05741e13de0d8ed7e` through instance refresh, one request per second | About 3 min; 93 of 93 requests succeeded; sign-up, sign-in and 4 browser cases passed |
 | Bad release | Image whose API could not start | No errors to users (4 of 388 requests timed out); recovered by hand |
 | Database failover (prod) | Forced Multi-AZ failover | About 18 s of disruption; 6 of 76 requests failed |
 | Database restore (dev) | Point-in-time restore to a new instance | Available in about 15 min; row counts and newest record matched (6 users, 14 lists, 22 tasks) |

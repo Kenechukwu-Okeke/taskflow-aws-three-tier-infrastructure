@@ -9,6 +9,8 @@ flowchart LR
   ASG --> RDS[(RDS PostgreSQL<br/>private subnets)]
 ```
 
+![TaskFlow board](docs/screenshots/app-board.png)
+
 ## What it shows
 - HTTPS on a custom domain (`dev.taskflow.kenedevops.online`), certificate and DNS in Terraform.
 - Reusable Terraform modules, two environments, remote state with native S3 locking.
@@ -21,6 +23,7 @@ flowchart LR
 ## Documents
 - [Architecture and decisions](docs/ARCHITECTURE.md)
 - [Test report](docs/TEST-REPORT.md)
+- [Screenshots](docs/SCREENSHOTS.md)
 - [Operations guide](docs/OPERATIONS.md): monitoring, releases, rollback, restore, teardown, incident record
 - [CI/CD](docs/CICD.md)
 - [Security review](docs/SECURITY.md)
