@@ -51,3 +51,10 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Tested with a temporary instance** (app role, app security group, then removed): registered with Session Manager; may read dev secrets; prod secrets and EC2 listing denied; HTTPS out works; HTTP out blocked.
 - **Found:** `Terraform_User` has `AdministratorAccess` (recorded as a known gap).
 - **Still to test when they exist:** ALB to app, app to database, and blocked access from the internet (Phases 5 and 7).
+
+## 2026-12-26: Repositories split
+
+- **Decision:** application source and infrastructure live in separate repositories.
+- **Created `aws-three-tier-infrastructure`** with the Terraform, Ansible, Packer, workflow and documentation files and their commit history. Earlier entries that mention `graphify-out/` or app files refer to the `taskflow` repository.
+- **Verified:** `terraform plan` from the new location showed no changes for bootstrap, dev and prod.
+- **Removed the infrastructure files from `taskflow`** with a normal commit (history not rewritten).

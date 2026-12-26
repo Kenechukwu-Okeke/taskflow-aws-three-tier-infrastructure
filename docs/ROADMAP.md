@@ -1,6 +1,7 @@
 # Roadmap and checklist
 
 Project: TaskFlow on a highly available AWS three-tier architecture.
+This repository holds the infrastructure. The application is in [Kenechukwu-Okeke/taskflow](https://github.com/Kenechukwu-Okeke/taskflow); Phase 1 items are changes there.
 Tick a box only when the item has been done **and verified**. Record how in [WORKLOG.md](WORKLOG.md).
 
 Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done inside the phase that needs it.

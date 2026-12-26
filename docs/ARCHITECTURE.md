@@ -2,6 +2,14 @@
 
 Status: the remote state backend and the dev network, security groups and IAM roles are deployed. Everything else is planned.
 
+## Repositories
+| Repository | Contents |
+|---|---|
+| `aws-three-tier-infrastructure` | Terraform, Packer, Ansible, CI/CD, project documentation |
+| [`taskflow`](https://github.com/Kenechukwu-Okeke/taskflow) | Application source and database migrations |
+
+The image build takes the application from the `taskflow` repository at a chosen commit or tag.
+
 ## Requirements
 1. All AWS infrastructure is created by Terraform, from reusable modules.
 2. Servers are configured by Ansible, run by Packer to build a machine image.
