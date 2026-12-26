@@ -14,3 +14,4 @@ packer-manifest.json
 .env
 *.pem
 graphify-out/
+secret.auto.tfvars

@@ -4,6 +4,7 @@ Terraform, Ansible and Packer code that runs [TaskFlow](https://github.com/Kenec
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap and status](docs/ROADMAP.md)
+- [Operations guide](docs/OPERATIONS.md): monitoring, releases, rollback, teardown
 - [Work log](docs/WORKLOG.md)
 
 ## Build the application image

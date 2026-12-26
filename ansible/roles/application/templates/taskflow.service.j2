@@ -12,6 +12,9 @@ EnvironmentFile=/etc/taskflow/app.env
 Environment=NODE_ENV=production PORT=5000 HOME=/tmp CHECKPOINT_DISABLE=1
 ExecStart=/usr/local/bin/taskflow-start
 Restart=always
+LogsDirectory=taskflow
+StandardOutput=append:/var/log/taskflow/app.log
+StandardError=append:/var/log/taskflow/app.log
 RestartSec=5
 NoNewPrivileges=true
 ProtectSystem=strict

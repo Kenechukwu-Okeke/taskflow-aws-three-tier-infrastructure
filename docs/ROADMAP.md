@@ -61,8 +61,8 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [x] App works end to end through the ALB
 
 ## Phase 8: Monitoring and backups
-- [ ] CloudWatch logs (app, Nginx, system), dashboard, alarms, SNS
-- [ ] CloudTrail
+- [x] CloudWatch logs (app, Nginx, system), dashboard, alarms, SNS
+- [x] CloudTrail
 
 ## Phase 9: Production environment
 - [ ] Prod from the same modules, separate state

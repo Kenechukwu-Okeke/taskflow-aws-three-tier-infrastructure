@@ -11,3 +11,33 @@
       - tar
       - amazon-cloudwatch-agent
     state: present
+
+# rsyslog writes the system journal to /var/log/messages for CloudWatch.
+- name: Install logging tools
+  ansible.builtin.dnf:
+    name:
+      - rsyslog
+      - logrotate
+    state: present
+
+- name: Enable system logging and log rotation
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop:
+    - rsyslog
+    - logrotate.timer
+
+- name: Create the configuration directory
+  ansible.builtin.file:
+    path: /etc/taskflow
+    state: directory
+    mode: "0755"
+
+# The environment's log group prefix is filled in at boot.
+- name: Install the CloudWatch agent configuration template
+  ansible.builtin.copy:
+    src: cloudwatch-agent.json.tpl
+    dest: /etc/taskflow/cloudwatch-agent.json.tpl
+    mode: "0644"

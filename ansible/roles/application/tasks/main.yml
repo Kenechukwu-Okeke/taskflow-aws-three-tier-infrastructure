@@ -94,3 +94,26 @@
     name: taskflow
     enabled: true
     daemon_reload: true
+
+# systemd opens the log file before it would create the directory itself.
+- name: Create the log directory
+  ansible.builtin.file:
+    path: /var/log/taskflow
+    state: directory
+    owner: taskflow
+    group: taskflow
+    mode: "0755"
+
+- name: Rotate the application log
+  ansible.builtin.copy:
+    dest: /etc/logrotate.d/taskflow
+    mode: "0644"
+    content: |
+      /var/log/taskflow/app.log {
+          daily
+          rotate 7
+          compress
+          missingok
+          notifempty
+          copytruncate
+      }

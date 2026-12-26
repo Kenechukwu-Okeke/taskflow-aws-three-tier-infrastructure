@@ -97,3 +97,17 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Failure test 2:** two healthy targets after 148 s, 4 of 99 requests failed, between 3 s and 11 s after termination. One run of each.
 - **Not yet tested:** scaling out under load, instance refresh with a new image, HTTPS.
 - **Open to the internet over HTTP:** anyone can register. Use test data only.
+
+## 2026-12-26: Phase 8, monitoring and backups (dev)
+
+- **Written:** `terraform/modules/monitoring` (SNS, 4 log groups, 11 alarms, dashboard with 9 widgets), `terraform/bootstrap/cloudtrail.tf`, CloudWatch agent and rsyslog in the `common` role, application log file and rotation.
+- **Alert address** kept in `secret.auto.tfvars`, ignored by git. Subscription confirmed (the first one showed as deleted, so it was sent again).
+- **CloudTrail** applied first (6 resources); logging confirmed.
+- **First image with logging (`ami-0d27b0c44e649bddc`) failed:** API could not open its log file. Rolled back by hand with no errors to users. See the incident record in `OPERATIONS.md`.
+- **Fixed image `ami-0cc44ea6dc7c33bf0`:** Ansible `changed=0` on the second run; tested on one server (services active, health and database 200, no restarts, all four logs arriving) before rollout.
+- **Rolling update:** succeeded in about 4 minutes; 154 of 156 requests returned 200, 2 timed out.
+- **Metrics and logs:** memory and disk metrics by Auto Scaling Group; events in all four log groups.
+- **CPU load test:** `ec2-cpu-high` in ALARM after 128 s; scaled from 2 to 4 instances after 265 s.
+- **Unhealthy server test** (Nginx stopped): out of service after 82 s; `unhealthy-targets` in ALARM after 196 s.
+- **Notifications:** alarm actions to SNS succeeded.
+- **Not yet done:** database restore test (Phase 11); dashboard not reviewed visually.

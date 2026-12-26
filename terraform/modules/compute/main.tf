@@ -44,6 +44,7 @@ resource "aws_launch_template" "app" {
     db_name         = var.db_name
     db_secret_name  = var.db_secret_name
     jwt_secret_name = var.jwt_secret_name
+    log_prefix      = var.log_prefix
   }))
 
   tag_specifications {
@@ -63,6 +64,9 @@ resource "aws_autoscaling_group" "app" {
   vpc_zone_identifier = var.subnet_ids
   target_group_arns   = [var.target_group_arn]
 
+  enabled_metrics     = ["GroupDesiredCapacity", "GroupInServiceInstances"]
+  metrics_granularity = "1Minute"
+
   # Replace instances the load balancer reports as unhealthy.
   health_check_type         = "ELB"
   health_check_grace_period = 180
@@ -81,6 +85,7 @@ resource "aws_autoscaling_group" "app" {
       min_healthy_percentage = 100
       max_healthy_percentage = 200
       instance_warmup        = 120
+      auto_rollback          = true
     }
   }
 }

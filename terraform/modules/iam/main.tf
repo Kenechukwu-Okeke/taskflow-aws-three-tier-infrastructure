@@ -39,6 +39,13 @@ data "aws_iam_policy_document" "app" {
     resources = ["arn:aws:secretsmanager:${local.region}:${local.account}:secret:${local.prefix}/*"]
   }
 
+  # The CloudWatch agent reads its Auto Scaling Group name from instance tags.
+  statement {
+    sid       = "ReadInstanceTags"
+    actions   = ["ec2:DescribeTags"]
+    resources = ["*"]
+  }
+
   statement {
     sid       = "WriteOwnLogs"
     actions   = ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"]

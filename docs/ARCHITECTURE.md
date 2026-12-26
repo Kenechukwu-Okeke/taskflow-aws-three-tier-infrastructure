@@ -1,6 +1,6 @@
 # Architecture
 
-Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer and Auto Scaling Group are deployed. Monitoring, prod and CI/CD are planned.
+Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer, Auto Scaling Group and monitoring are deployed. Prod and CI/CD are planned.
 
 ## Repositories
 | Repository | Contents |
@@ -112,10 +112,22 @@ Ansible runs only during the image build, so there is no dynamic inventory or ma
 | Scaling | Target tracking, 50% average CPU |
 | New image | Change `app_ami_id`; a rolling instance refresh adds new instances before removing old ones |
 
+## Monitoring, logging and backups
+| Item | Detail |
+|---|---|
+| Logs | CloudWatch agent sends app, Nginx access and error, and system logs to `/taskflow/<env>/*` (dev: 7 days) |
+| Metrics | AWS metrics plus memory and disk from the agent |
+| Alarms | 11, emailed through SNS |
+| Dashboard | `taskflow-<env>`: traffic, targets, capacity, servers, database |
+| Audit | CloudTrail, all regions, 90 days, in `terraform/bootstrap` (account-wide) |
+| Backups | RDS automated backups (dev: 1 day); restore not yet tested |
+
+See [OPERATIONS.md](OPERATIONS.md) for how to use them.
+
 ## Identities
 | Identity | Permissions |
 |---|---|
-| `taskflow-<env>-app` (app servers) | Session Manager; read secrets under `taskflow/<env>/`; write logs under `/taskflow/<env>/`; publish `CWAgent` metrics |
+| `taskflow-<env>-app` (app servers) | Session Manager; read secrets under `taskflow/<env>/`; write logs under `/taskflow/<env>/`; publish `CWAgent` metrics; read EC2 tags (for the metric dimensions) |
 | `taskflow-<env>-packer` (image build instance) | Session Manager only; its security group allows outbound HTTPS only |
 | `Terraform_User` (runs Terraform and Packer) | `AdministratorAccess` |
 

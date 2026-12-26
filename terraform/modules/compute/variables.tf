@@ -83,3 +83,8 @@ variable "cpu_target_percent" {
   type        = number
   default     = 50
 }
+
+variable "log_prefix" {
+  description = "CloudWatch log group prefix"
+  type        = string
+}

@@ -64,6 +64,7 @@ module "compute" {
   min_size              = 2
   max_size              = 4
   detailed_monitoring   = false
+  log_prefix            = "/${var.project_name}/${var.environment}"
 
   db_host         = module.database.address
   db_port         = module.database.port
@@ -73,4 +74,18 @@ module "compute" {
 
   # Instances need outbound routes, permissions and the secrets when they boot.
   depends_on = [module.networking, module.iam, module.database]
+}
+
+module "monitoring" {
+  source = "../../modules/monitoring"
+
+  project_name            = var.project_name
+  environment             = var.environment
+  alarm_email             = var.alarm_email
+  log_retention_days      = 7
+  autoscaling_group_name  = module.compute.autoscaling_group_name
+  max_instances           = 4
+  alb_arn_suffix          = module.load_balancer.arn_suffix
+  target_group_arn_suffix = module.load_balancer.target_group_arn_suffix
+  db_identifier           = module.database.identifier
 }
