@@ -54,10 +54,11 @@ Order: a working dev path first (phases 0-7), then hardening (8-11). IAM is done
 - [x] Database migration step
 
 ## Phase 7: Load balancer and Auto Scaling
-- [ ] ALB, target group, `/health` checks, HTTPS with ACM (needs a domain)
-- [ ] Launch template (encrypted EBS, IMDSv2) and Auto Scaling Group, min 2
-- [ ] Target-tracking scaling policy
-- [ ] App works end to end through the ALB
+- [x] ALB, target group, `/health` checks
+- [ ] HTTPS with ACM (supported by the module; needs a domain)
+- [x] Launch template (encrypted EBS, IMDSv2) and Auto Scaling Group, min 2
+- [x] Target-tracking scaling policy
+- [x] App works end to end through the ALB
 
 ## Phase 8: Monitoring and backups
 - [ ] CloudWatch logs (app, Nginx, system), dashboard, alarms, SNS

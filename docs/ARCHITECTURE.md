@@ -1,6 +1,6 @@
 # Architecture
 
-Status: the remote state backend and the dev network, security groups, IAM roles, database and secrets are deployed, and an application image has been built. Everything else is planned.
+Status: the remote state backend and the dev network, security groups, IAM roles, database, application image, load balancer and Auto Scaling Group are deployed. Monitoring, prod and CI/CD are planned.
 
 ## Repositories
 | Repository | Contents |
@@ -101,6 +101,16 @@ Packer builds it from Amazon Linux 2023 on a private instance reached through Se
 At boot, the instance's user data writes `/etc/taskflow/app.env` (region, secret names, database host; nothing secret) and starts `taskflow`. The start script reads the secrets into the process environment, applies database migrations, then starts the API.
 
 Ansible runs only during the image build, so there is no dynamic inventory or management runner. A change means a new image.
+
+## Load balancing and scaling
+| Item | Dev |
+|---|---|
+| Listener | HTTP 80 (with a certificate: HTTPS 443, and 80 redirects) |
+| Health check | `GET /health` every 5 s; 2 failures mark a target unhealthy |
+| Instances | 2 to 4 `t3.micro`, both zones, no public IP |
+| Replacement | Auto Scaling uses the load balancer's health checks |
+| Scaling | Target tracking, 50% average CPU |
+| New image | Change `app_ami_id`; a rolling instance refresh adds new instances before removing old ones |
 
 ## Identities
 | Identity | Permissions |

@@ -86,3 +86,14 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Migration** `20261225192138_init` applied to the dev database on first boot.
 - **After a reboot** the same checks passed.
 - **Note:** test accounts remain in the dev database. The image's snapshot has a small storage cost; old images need deregistering.
+
+## 2026-12-26: Phase 7, load balancer and Auto Scaling (dev)
+
+- **Modules written:** `terraform/modules/load_balancer` (optional HTTPS) and `terraform/modules/compute` (launch template, Auto Scaling Group, CPU scaling policy).
+- **Applied to dev:** 6 resources; two healthy targets in two zones.
+- **Verified:** `/health` 200 through the load balancer; the four browser drag-and-drop cases pass against it; instances have no public IP.
+- **Failure test 1** (terminate an instance, one request per second): replaced automatically, two healthy targets after 144 s, 10 of 79 requests failed.
+- **Change:** health check interval 15 s to 5 s, timeout 3 s, unhealthy threshold 3 to 2.
+- **Failure test 2:** two healthy targets after 148 s, 4 of 99 requests failed, between 3 s and 11 s after termination. One run of each.
+- **Not yet tested:** scaling out under load, instance refresh with a new image, HTTPS.
+- **Open to the internet over HTTP:** anyone can register. Use test data only.

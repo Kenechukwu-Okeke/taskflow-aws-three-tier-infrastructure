@@ -1,0 +1,11 @@
+#!/bin/bash
+# Non-secret settings only. The service reads the secrets itself.
+cat > /etc/taskflow/app.env <<'CONFIG'
+AWS_REGION=${region}
+DB_SECRET_ID=${db_secret_name}
+JWT_SECRET_ID=${jwt_secret_name}
+DB_HOST=${db_host}
+DB_PORT=${db_port}
+DB_NAME=${db_name}
+CONFIG
+systemctl start taskflow

@@ -38,3 +38,39 @@ module "database" {
   skip_final_snapshot   = true
   secret_recovery_days  = 0
 }
+
+module "load_balancer" {
+  source = "../../modules/load_balancer"
+
+  project_name        = var.project_name
+  environment         = var.environment
+  vpc_id              = module.networking.vpc_id
+  public_subnet_ids   = module.networking.public_subnet_ids
+  security_group_id   = module.security.alb_security_group_id
+  deletion_protection = false
+}
+
+module "compute" {
+  source = "../../modules/compute"
+
+  project_name          = var.project_name
+  environment           = var.environment
+  ami_id                = var.app_ami_id
+  instance_type         = "t3.micro"
+  subnet_ids            = module.networking.app_subnet_ids
+  security_group_id     = module.security.app_security_group_id
+  instance_profile_name = module.iam.app_instance_profile_name
+  target_group_arn      = module.load_balancer.target_group_arn
+  min_size              = 2
+  max_size              = 4
+  detailed_monitoring   = false
+
+  db_host         = module.database.address
+  db_port         = module.database.port
+  db_name         = module.database.database_name
+  db_secret_name  = module.database.db_secret_name
+  jwt_secret_name = module.database.jwt_secret_name
+
+  # Instances need outbound routes, permissions and the secrets when they boot.
+  depends_on = [module.networking, module.iam, module.database]
+}

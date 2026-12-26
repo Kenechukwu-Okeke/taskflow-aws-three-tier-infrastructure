@@ -57,3 +57,11 @@ output "db_secret_name" {
 output "jwt_secret_name" {
   value = module.database.jwt_secret_name
 }
+
+output "app_url" {
+  value = "http://${module.load_balancer.dns_name}"
+}
+
+output "autoscaling_group_name" {
+  value = module.compute.autoscaling_group_name
+}
