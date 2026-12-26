@@ -201,3 +201,10 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **Image:** `ami-05741e13de0d8ed7e`; second Ansible run `changed=0`; one-server test passed (services, database, no restarts, four log streams).
 - **Rollout:** instance refresh successful, 93 of 93 requests returned 200; sign-up and sign-in through the page and four drag-and-drop cases passed.
 - **Screenshots:** app pages, public GitHub runs and CloudWatch graphs saved in `docs/screenshots/`. AWS console pages are still to be taken by the owner.
+
+## 2026-12-26: Full implementation guide written as Markdown
+
+- Written for pasting into Notion, in `../notion-docs/` (outside both repositories): `infrastructure.md` and `main-application.md`, with numbered screenshot captions.
+- Not verified: the from-zero runbook on a new AWS account.
+- Added a public teaching edition in the same folder: `Junior Devops Copy-infra.md` and `Junior Devops Copy-Application.md`. Snippets cut from the repositories; domain, state bucket and image IDs replaced with placeholders.
+- Added AWS console, GitHub, Namecheap and browser screenshots (from the project owner) to `docs/screenshots/`, with identifiers blacked out; `docs/screenshots/public/` also hides the domain. Placed them in the guides.
