@@ -55,6 +55,6 @@ One entry per action: what was done, why, and how it was checked. Source for the
 ## 2026-12-26: Repositories split
 
 - **Decision:** application source and infrastructure live in separate repositories.
-- **Created `aws-three-tier-infrastructure`** with the Terraform, Ansible, Packer, workflow and documentation files and their commit history. Earlier entries that mention `graphify-out/` or app files refer to the `taskflow` repository.
+- **Created `taskflow-aws-three-tier-infrastructure`** (local folder `aws-three-tier-infrastructure`) with the Terraform, Ansible, Packer, workflow and documentation files and their commit history. Earlier entries that mention `graphify-out/` or app files refer to the `taskflow` repository.
 - **Verified:** `terraform plan` from the new location showed no changes for bootstrap, dev and prod.
 - **Removed the infrastructure files from `taskflow`** with a normal commit (history not rewritten).
