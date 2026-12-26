@@ -46,9 +46,8 @@ jobs:
           framework: terraform
           soft_fail: true
 
-      - uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Scans the whole history, not only the pushed range.
+      - run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact --no-banner
 
   ansible:
     runs-on: ubuntu-latest
@@ -60,5 +59,8 @@ jobs:
       - run: ansible-playbook --syntax-check playbooks/configure-app.yml
         working-directory: ansible
 
-      - run: pipx run --spec ansible-lint ansible-lint playbooks/configure-app.yml
+      # Same environment as ansible, so the linter sees its collections.
+      - run: pipx inject --include-apps ansible ansible-lint
+
+      - run: ansible-lint playbooks/configure-app.yml
         working-directory: ansible
