@@ -208,3 +208,11 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - Not verified: the from-zero runbook on a new AWS account.
 - Added a public teaching edition in the same folder: `Junior Devops Copy-infra.md` and `Junior Devops Copy-Application.md`. Snippets cut from the repositories; domain, state bucket and image IDs replaced with placeholders.
 - Added AWS console, GitHub, Namecheap and browser screenshots (from the project owner) to `docs/screenshots/`, with identifiers blacked out; `docs/screenshots/public/` also hides the domain. Placed them in the guides.
+
+## 2026-12-26: Teardown
+
+- `dev` was already destroyed (state empty, no resources in AWS).
+- On the owner's request deleted everything billed: `taskflow-prod-final` snapshot, 5 AMIs and their snapshots, CloudTrail trail and log bucket, state bucket (all versions), Route 53 zone, empty log groups.
+- Kept (free): ACM certificate, GitHub OIDC provider and `taskflow-gha-*` roles (their policies are removed). Recorded in the local, untracked `terraform/bootstrap/terraform.tfstate`.
+- Rebuilding starts from step 3 of the runbook (bootstrap without `backend.tf`); the new bucket name and name servers will differ. The `terraform` workflow fails until then.
+- Added application screenshots: local board, new task and API tests (from the owner), and the original sign-in page (captured from commit `5297198`). Placed in both application guides, then the drag-and-drop result.
