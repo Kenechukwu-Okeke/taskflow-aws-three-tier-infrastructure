@@ -80,7 +80,7 @@ One entry per action: what was done, why, and how it was checked. Source for the
 ## 2026-12-26: Phase 6, Ansible and Packer
 
 - **Written:** Ansible roles `common`, `webserver`, `application`; `packer/app.pkr.hcl`; a Packer security group (outbound HTTPS only, applied to dev).
-- **Built** image `ami-008b040fead127a1b` from app commit `83c0a64` (about 16 minutes).
+- **Built** image `ami-008b040fead127a1b` from app commit `482be96` (about 16 minutes).
 - **Idempotency:** first Ansible run `changed=15`, second run `changed=0`, `failed=0`.
 - **Tested a server started from the image** (then removed): Nginx and TaskFlow active; health and database health 200; frontend and client routes served; register, list and task saved in RDS; runs as `taskflow`; no secrets found in `/etc` or `/opt/taskflow`.
 - **Migration** `20261225192138_init` applied to the dev database on first boot.
@@ -151,7 +151,7 @@ One entry per action: what was done, why, and how it was checked. Source for the
 
 - API answers 503 instead of 400 or 500 when the database is unavailable.
 - Added `scripts/api-test.sh` (14 of 14 passed locally, including with the database stopped) and `.github/workflows/ci.yml`.
-- Image `ami-0faeaea533662ba99` built from commit `b428f24` and tested on one server.
+- Image `ami-0faeaea533662ba99` built from commit `5b36be1` and tested on one server.
 
 ## 2026-12-26: Phase 10, deployment roles
 
@@ -197,7 +197,7 @@ One entry per action: what was done, why, and how it was checked. Source for the
 
 ## 2026-12-26: Redesigned app released to dev
 
-- **App:** handwritten logo and new sign-in, sign-up and header design, merged by the project owner (`1b0b32e`, CI passed).
+- **App:** handwritten logo and new sign-in, sign-up and header design, merged by the project owner (`d4350eb`, CI passed).
 - **Image:** `ami-05741e13de0d8ed7e`; second Ansible run `changed=0`; one-server test passed (services, database, no restarts, four log streams).
 - **Rollout:** instance refresh successful, 93 of 93 requests returned 200; sign-up and sign-in through the page and four drag-and-drop cases passed.
 - **Screenshots:** app pages, public GitHub runs and CloudWatch graphs saved in `docs/screenshots/`. AWS console pages are still to be taken by the owner.
@@ -216,3 +216,9 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - Kept (free): ACM certificate, GitHub OIDC provider and `taskflow-gha-*` roles (their policies are removed). Recorded in the local, untracked `terraform/bootstrap/terraform.tfstate`.
 - Rebuilding starts from step 3 of the runbook (bootstrap without `backend.tf`); the new bucket name and name servers will differ. The `terraform` workflow fails until then.
 - Added application screenshots: local board, new task and API tests (from the owner), and the original sign-in page (captured from commit `5297198`). Placed in both application guides, then the drag-and-drop result.
+
+## 2026-12-29: Removed Claude co-author lines from history
+
+- **What:** rewrote commit messages in both repositories to drop the `Co-Authored-By: Claude` lines, and force-pushed (the owner ran the push).
+- **Why:** the owner wants Claude removed as a contributor.
+- **Checked:** infrastructure `main` and app `main`, `ui-refresh` and `aws-infrastructure` have no such lines, with the same file trees and commit counts as before; GitHub's contributor lists no longer include Claude; app `ci` passed on all three branches. Commit IDs quoted in the documents were updated. Closed pull requests on GitHub still refer to the old commits.
