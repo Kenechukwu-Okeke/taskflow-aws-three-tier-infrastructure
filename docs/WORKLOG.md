@@ -233,3 +233,13 @@ One entry per action: what was done, why, and how it was checked. Source for the
 
 - **What:** replaced `architecture-dev.png` (and its public copy) with the owner's new version, which also shows bootstrap, image build and CI/CD, and updated its captions.
 - **Checked:** the public copy shows `example.com` in place of the domain.
+
+## 2026-12-31: Correction on the Claude contributor entry
+
+- **Found:** the repository page on GitHub still lists Claude under Contributors. The 2026-12-29 entry was wrong on this: it checked only GitHub's contributors API, not the page.
+- **Checked:** no commit on any branch has a Claude co-author line, and the API lists only the owner. The likely cause is a sidebar GitHub has not recalculated.
+
+## 2026-12-31: Combined infrastructure guide
+
+- **What:** merged the two infrastructure guides into `../notion-docs/final/` (full and public editions), with each file explained in pieces, and added 12 small draw.io diagrams in `docs/diagrams/segments/`.
+- **Checked:** every line of the main guide is in the result; each explanation was matched to its code; the public edition has no domain, state bucket, image ID or name server; local image links resolve.
