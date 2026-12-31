@@ -243,3 +243,9 @@ One entry per action: what was done, why, and how it was checked. Source for the
 
 - **What:** merged the two infrastructure guides into `../notion-docs/final/` (full and public editions), with each file explained in pieces, and added 12 small draw.io diagrams in `docs/diagrams/segments/`.
 - **Checked:** every line of the main guide is in the result; each explanation was matched to its code; the public edition has no domain, state bucket, image ID or name server; local image links resolve.
+
+## 2026-12-31: Mermaid blocks replaced with images
+
+- **What:** redrew the nine Mermaid diagrams in the infrastructure documents (`../notion-docs/`) with draw.io, in `docs/diagrams/flows/`.
+- **Why:** so they look like the architecture diagrams and show in places that do not render Mermaid.
+- **Checked:** rendered each one and compared it with its Mermaid source; no Mermaid block is left; every new image link points to a file that exists.
