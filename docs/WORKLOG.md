@@ -228,3 +228,8 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **What:** added the owner's development and production diagrams to `docs/diagrams/`, in place of the Mermaid drawings in the README, `ARCHITECTURE.md` and the guides. `docs/diagrams/public/` hides the domain.
 - **Checked:** names, sizes, ports, rules, alarms and workflow steps compared with the Terraform, Packer and workflow files.
 - **Note:** the prod diagram shows the design in code. The prod default `app_ami_id` is still an older image.
+
+## 2026-12-31: Fuller development diagram
+
+- **What:** replaced `architecture-dev.png` (and its public copy) with the owner's new version, which also shows bootstrap, image build and CI/CD, and updated its captions.
+- **Checked:** the public copy shows `example.com` in place of the domain.

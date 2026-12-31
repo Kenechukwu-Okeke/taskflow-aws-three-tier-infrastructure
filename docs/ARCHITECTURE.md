@@ -20,9 +20,9 @@ The image build takes the application from the `taskflow` repository at a chosen
 7. Access follows least privilege.
 
 ## Diagram
-![Architecture, development: how a request travels from the browser to the database, with the security groups, secrets and monitoring around it.](diagrams/architecture-dev.png)
+![Architecture, development: the request path from browser to database, with security groups, secrets and monitoring, plus the bootstrap, image build and release pipeline.](diagrams/architecture-dev.png)
 
-*Architecture, development: how a request travels from the browser to the database, with the security groups, secrets and monitoring around it.*
+*Architecture, development: the request path from browser to database, with security groups, secrets and monitoring, plus the bootstrap, image build and release pipeline.*
 
 ![Architecture, production, as written in the code: a NAT Gateway in each zone and a Multi-AZ database, plus the bootstrap, image build and release pipeline. The HTTPS version was never applied to prod.](diagrams/architecture-prod.png)
 

@@ -2,9 +2,9 @@
 
 A highly available deployment of [TaskFlow](https://github.com/Kenechukwu-Okeke/taskflow) (React, Express, PostgreSQL) on AWS, built with Terraform, Ansible and Packer.
 
-![Architecture, development: how a request travels from the browser to the database, with the security groups, secrets and monitoring around it.](docs/diagrams/architecture-dev.png)
+![Architecture, development: the request path from browser to database, with security groups, secrets and monitoring, plus the bootstrap, image build and release pipeline.](docs/diagrams/architecture-dev.png)
 
-*Architecture, development: how a request travels from the browser to the database, with the security groups, secrets and monitoring around it.*
+*Architecture, development: the request path from browser to database, with security groups, secrets and monitoring, plus the bootstrap, image build and release pipeline.*
 
 The [architecture page](docs/ARCHITECTURE.md) also has the production diagram.
 
