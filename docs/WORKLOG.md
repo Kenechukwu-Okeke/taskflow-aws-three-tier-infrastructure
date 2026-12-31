@@ -255,3 +255,9 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **What:** made `../notion-docs/final/Infrastructure-Article.md` and `-Public.md`, the combined guide rearranged into the structure of the author's published AWS article.
 - **Why:** to publish and present it in that format. The earlier guides are unchanged.
 - **Checked:** every code block is the same as in the combined guide; the only reworded lines are the opening, cross references and the limits list; preview image links resolve; the public edition has no domain, image ID or name server, and no private presentation notes.
+
+## 2026-12-31: Article split into a series
+
+- **What:** split the public article edition into four parts in `../notion-docs/final/series/`.
+- **Why:** it is too long for one post.
+- **Checked:** the four bodies joined equal the article after the title; preview image links resolve.
