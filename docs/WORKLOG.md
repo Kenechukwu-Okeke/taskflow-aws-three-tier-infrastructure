@@ -249,3 +249,9 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **What:** redrew the nine Mermaid diagrams in the infrastructure documents (`../notion-docs/`) with draw.io, in `docs/diagrams/flows/`.
 - **Why:** so they look like the architecture diagrams and show in places that do not render Mermaid.
 - **Checked:** rendered each one and compared it with its Mermaid source; no Mermaid block is left; every new image link points to a file that exists.
+
+## 2026-12-31: Article edition of the infrastructure guide
+
+- **What:** made `../notion-docs/final/Infrastructure-Article.md` and `-Public.md`, the combined guide rearranged into the structure of the author's published AWS article.
+- **Why:** to publish and present it in that format. The earlier guides are unchanged.
+- **Checked:** every code block is the same as in the combined guide; the only reworded lines are the opening, cross references and the limits list; preview image links resolve; the public edition has no domain, image ID or name server, and no private presentation notes.
