@@ -2,12 +2,11 @@
 
 A highly available deployment of [TaskFlow](https://github.com/Kenechukwu-Okeke/taskflow) (React, Express, PostgreSQL) on AWS, built with Terraform, Ansible and Packer.
 
-```mermaid
-flowchart LR
-  U[Users] --> ALB[Load balancer<br/>public subnets]
-  ALB --> ASG[Auto Scaling Group<br/>Nginx + Express<br/>private subnets]
-  ASG --> RDS[(RDS PostgreSQL<br/>private subnets)]
-```
+![Architecture, development: how a request travels from the browser to the database, with the security groups, secrets and monitoring around it.](docs/diagrams/architecture-dev.png)
+
+*Architecture, development: how a request travels from the browser to the database, with the security groups, secrets and monitoring around it.*
+
+The [architecture page](docs/ARCHITECTURE.md) also has the production diagram.
 
 ![TaskFlow board](docs/screenshots/app-board.png)
 

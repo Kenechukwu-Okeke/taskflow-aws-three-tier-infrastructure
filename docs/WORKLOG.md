@@ -222,3 +222,9 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **What:** rewrote commit messages in both repositories to drop the `Co-Authored-By: Claude` lines, and force-pushed (the owner ran the push).
 - **Why:** the owner wants Claude removed as a contributor.
 - **Checked:** infrastructure `main` and app `main`, `ui-refresh` and `aws-infrastructure` have no such lines, with the same file trees and commit counts as before; GitHub's contributor lists no longer include Claude; app `ci` passed on all three branches. Commit IDs quoted in the documents were updated. Closed pull requests on GitHub still refer to the old commits.
+
+## 2026-12-31: Architecture diagrams
+
+- **What:** added the owner's development and production diagrams to `docs/diagrams/`, in place of the Mermaid drawings in the README, `ARCHITECTURE.md` and the guides. `docs/diagrams/public/` hides the domain.
+- **Checked:** names, sizes, ports, rules, alarms and workflow steps compared with the Terraform, Packer and workflow files.
+- **Note:** the prod diagram shows the design in code. The prod default `app_ami_id` is still an older image.

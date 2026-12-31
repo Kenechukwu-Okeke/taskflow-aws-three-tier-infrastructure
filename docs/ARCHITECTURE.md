@@ -20,32 +20,13 @@ The image build takes the application from the `taskflow` repository at a chosen
 7. Access follows least privilege.
 
 ## Diagram
-```mermaid
-flowchart TB
-  U[Users] --> IGW[Internet Gateway]
-  subgraph VPC["VPC 10.0.0.0/16 (us-east-1)"]
-    subgraph PUB["Public subnets (AZ a, b)"]
-      ALB[Application Load Balancer]
-      NAT[NAT Gateway]
-    end
-    subgraph APP["Private app subnets (AZ a, b), Auto Scaling Group"]
-      A[EC2: Nginx + Express]
-      B[EC2: Nginx + Express]
-    end
-    subgraph DB["Private database subnets (AZ a, b)"]
-      R[(RDS PostgreSQL)]
-    end
-  end
-  IGW --> ALB
-  A & B -. secrets .-> SM[Secrets Manager]
-  A & B -. logs and metrics .-> CW[CloudWatch]
-  CW -. alarms .-> SNS[SNS email]
-  P[Packer + Ansible] -. image .-> A & B
-  GH[GitHub Actions] -. OIDC .-> TF[Terraform] -.-> VPC
-  ALB --> A & B
-  A & B --> R
-  A & B -. outbound .-> NAT
-```
+![Architecture, development: how a request travels from the browser to the database, with the security groups, secrets and monitoring around it.](diagrams/architecture-dev.png)
+
+*Architecture, development: how a request travels from the browser to the database, with the security groups, secrets and monitoring around it.*
+
+![Architecture, production, as written in the code: a NAT Gateway in each zone and a Multi-AZ database, plus the bootstrap, image build and release pipeline. The HTTPS version was never applied to prod.](diagrams/architecture-prod.png)
+
+*Architecture, production, as written in the code: a NAT Gateway in each zone and a Multi-AZ database, plus the bootstrap, image build and release pipeline. The HTTPS version was never applied to prod.*
 
 ## Subnets
 | Subnet | AZ | CIDR |
