@@ -261,3 +261,9 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **What:** split the public article edition into four parts in `../notion-docs/final/series/`.
 - **Why:** it is too long for one post.
 - **Checked:** the four bodies joined equal the article after the title; preview image links resolve.
+
+## 2027-01-01: Overview page for the article series
+
+- **What:** added `../notion-docs/final/series/part-0-overview.md`.
+- **Why:** a front page for readers before Part 1.
+- **Checked:** statements taken from the article; the diagram link resolves.
