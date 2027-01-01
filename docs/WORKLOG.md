@@ -267,3 +267,9 @@ One entry per action: what was done, why, and how it was checked. Source for the
 - **What:** added `../notion-docs/final/series/part-0-overview.md`.
 - **Why:** a front page for readers before Part 1.
 - **Checked:** statements taken from the article; the diagram link resolves.
+
+## 2027-01-01: Cover image for the article series
+
+- **What:** drew `docs/diagrams/cover.drawio` and `cover.png` (1600x840).
+- **Why:** cover for the series on Hashnode.
+- **Checked:** looked over the rendered image.
